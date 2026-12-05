@@ -1,3 +1,4 @@
+import { $proxyOverride } from '@/features/core/storage'
 import type { Candle, ScanReport, Verdict, WatchQuote } from '@/features/scan/scan-types'
 
 /**
@@ -5,6 +6,8 @@ import type { Candle, ScanReport, Verdict, WatchQuote } from '@/features/scan/sc
  * Nothing secret ships in the APK: EXPO_PUBLIC_SCOUT_PROXY_URL is just a URL.
  */
 export const PROXY_URL = (process.env.EXPO_PUBLIC_SCOUT_PROXY_URL || 'https://scout-proxy.example.workers.dev').replace(/\/$/, '')
+
+export const proxyUrl = () => ($proxyOverride.get().trim() || PROXY_URL).replace(/\/$/, '')
 
 export class ScoutApiError extends Error {
   status: number
@@ -18,7 +21,7 @@ async function get<T>(path: string, timeoutMs = 15000): Promise<T> {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), timeoutMs)
   try {
-    const res = await fetch(`${PROXY_URL}${path}`, { signal: controller.signal, headers: { accept: 'application/json' } })
+    const res = await fetch(`${proxyUrl()}${path}`, { signal: controller.signal, headers: { accept: 'application/json' } })
     if (!res.ok) {
       const body = await res.json().catch(() => ({}))
       throw new ScoutApiError(res.status, body?.error ?? `HTTP ${res.status}`)
@@ -62,6 +65,7 @@ export const scoutApi = {
   trending: () => get<{ results: PoolListItem[] }>('/v1/trending'),
   search: (q: string) => get<{ results: PoolListItem[] }>(`/v1/search?q=${encodeURIComponent(q)}`),
   watch: (mints: string[]) => get<{ quotes: WatchQuote[] }>(`/v1/watch?mints=${mints.join(',')}`),
+  health: () => get<{ ok: boolean }>('/health', 8000),
   holdings: (mints: string[]) => get<{ holdings: HoldingScore[] }>(`/v1/holdings?mints=${mints.join(',')}`, 25000),
 }
 

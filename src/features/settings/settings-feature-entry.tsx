@@ -6,7 +6,7 @@ import { Pressable, Text, View } from 'react-native'
 
 import { useTheme } from '@/features/shell/data-access/use-theme'
 import { ShellUiPage } from '@/features/shell/ui/shell-ui-page'
-import { PROXY_URL } from '@/features/scan/scout-api'
+import { SettingsProxyCard } from '@/features/settings/settings-proxy-card'
 import packageJson from '../../../package.json'
 
 export function SettingsFeatureEntry() {
@@ -29,12 +29,7 @@ export function SettingsFeatureEntry() {
             </Card>
           </Pressable>
         </Link>
-        <Card className="gap-2 p-5">
-          <Card.Title className="text-xl font-bold">Data</Card.Title>
-          <Card.Description className="leading-relaxed">
-            {`Token data by CoinGecko API, fetched through the Scout proxy (${PROXY_URL.replace(/^https?:\/\//, '')}). Swaps are routed by Jupiter and signed in your wallet via Mobile Wallet Adapter.`}
-          </Card.Description>
-        </Card>
+        <SettingsProxyCard />
       </View>
       <Text className="w-full py-3 text-center text-muted">{`${appName} v${appVersion}`}</Text>
     </ShellUiPage>

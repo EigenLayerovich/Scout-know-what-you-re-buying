@@ -79,6 +79,9 @@ export const $watchlist = persistentAtom<WatchItem[]>(KEYS.watchlist, [])
 export const $pro = persistentAtom<ProState>(KEYS.pro, { address: null, hasGenesisToken: false, verifiedAt: null, skrDomain: null })
 export const $settings = persistentAtom<AppSettings>(KEYS.settings, { alertsEnabled: false, liquidityDropPct: 30, priceMovePct: 25 })
 
+/** Optional runtime override of the proxy URL baked in at build time (Settings → Data source). */
+export const $proxyOverride = persistentAtom<string>('proxy-override', '')
+
 export const FREE_WATCH_LIMIT = 3
 
 export function addRecent(r: RecentScan) {

@@ -1,0 +1,9 @@
+expo.modules.scoutintent.scout-intent-pngs-0 /home/user/scout/modules/scout-intent/android/build/generated/res/pngs/release
+expo.modules.scoutintent.scout-intent-updated_navigation_xml-1 /home/user/scout/modules/scout-intent/android/build/generated/updated_navigation_xml/release
+expo.modules.scoutintent.scout-intent-mergeReleaseResources-2 /home/user/scout/modules/scout-intent/android/build/intermediates/incremental/release/mergeReleaseResources/merged.dir
+expo.modules.scoutintent.scout-intent-mergeReleaseResources-3 /home/user/scout/modules/scout-intent/android/build/intermediates/incremental/release/mergeReleaseResources/stripped.dir
+expo.modules.scoutintent.scout-intent-release-4 /home/user/scout/modules/scout-intent/android/build/intermediates/merged_res/release/mergeReleaseResources
+expo.modules.scoutintent.scout-intent-release-5 /home/user/scout/modules/scout-intent/android/build/intermediates/packaged_res/release/packageReleaseResources
+expo.modules.scoutintent.scout-intent-main-6 /home/user/scout/modules/scout-intent/android/src/main/res
+expo.modules.scoutintent.scout-intent-release-7 /home/user/scout/modules/scout-intent/android/src/release/res
+gradleHome-0 /root/.gradle
