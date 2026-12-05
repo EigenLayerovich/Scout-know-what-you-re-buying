@@ -2,7 +2,7 @@
   "expo": {
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#0B0F14",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
@@ -10,8 +10,38 @@
       "blockedPermissions": [
         "android.permission.SYSTEM_ALERT_WINDOW"
       ],
-      "package": "com.anonymous.expo_kit_wallet",
-      "predictiveBackGestureEnabled": false
+      "package": "app.scout.seeker",
+      "predictiveBackGestureEnabled": false,
+      "versionCode": 1,
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.VIBRATE"
+      ],
+      "intentFilters": [
+        {
+          "action": "SEND",
+          "category": [
+            "DEFAULT"
+          ],
+          "data": [
+            {
+              "mimeType": "text/plain"
+            }
+          ]
+        },
+        {
+          "action": "PROCESS_TEXT",
+          "category": [
+            "DEFAULT"
+          ],
+          "data": [
+            {
+              "mimeType": "text/plain"
+            }
+          ]
+        }
+      ]
     },
     "experiments": {
       "reactCompiler": true,
@@ -21,7 +51,7 @@
     "ios": {
       "icon": "./assets/expo.icon"
     },
-    "name": "Expo Kit Wallet",
+    "name": "Scout",
     "orientation": "portrait",
     "plugins": [
       [
@@ -39,7 +69,7 @@
             "image": "./assets/images/splash-icon.png",
             "imageWidth": 76
           },
-          "backgroundColor": "#208AEF"
+          "backgroundColor": "#0B0F14"
         }
       ],
       "expo-status-bar",
@@ -47,14 +77,38 @@
       "expo-background-task",
       "expo-image",
       "expo-web-browser",
-      "expo-build-properties"
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Scout uses the camera to scan token QR codes and Solana Pay codes.",
+          "recordAudioAndroid": false,
+          "barcodeScannerEnabled": true
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#B7F34A"
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "enableMinifyInReleaseBuilds": false
+          }
+        }
+      ]
     ],
-    "scheme": "expo-kit-wallet",
-    "slug": "expo-kit-wallet",
-    "userInterfaceStyle": "automatic",
+    "scheme": "scout",
+    "slug": "scout",
+    "userInterfaceStyle": "dark",
     "web": {
       "favicon": "./assets/images/favicon.png",
       "output": "static"
-    }
+    },
+    "version": "1.0.0",
+    "description": "Share any Solana token to Scout for an instant rug check powered by CoinGecko onchain data, then buy with guardrails via Mobile Wallet Adapter.",
+    "extra": {}
   }
 }

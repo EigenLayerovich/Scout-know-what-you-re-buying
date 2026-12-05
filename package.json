@@ -1,5 +1,5 @@
 {
-  "name": "expo-kit-wallet",
+  "name": "scout",
   "scripts": {
     "android": "expo run:android",
     "android:build": "expo prebuild -p android",
@@ -13,10 +13,11 @@
     "lint": "expo lint --fix",
     "lint:check": "expo lint",
     "start": "expo start",
-    "web": "expo start --web"
+    "web": "expo start --web",
+    "test": "node --test src/features/scan/*.test.ts && npm --prefix proxy test"
   },
-  "displayName": "Expo Kit Wallet example",
-  "description": "A Solana mobile app template with Expo, React Native, Solana Kit, Mobile Wallet Adapter actions, and Uniwind.",
+  "displayName": "Scout",
+  "description": "Share-to-scan Solana token safety checks with CoinGecko onchain data and guarded Jupiter buys via Mobile Wallet Adapter.",
   "usecase": "Mobile",
   "keywords": [
     "expo",
@@ -52,7 +53,7 @@
     }
   },
   "main": "./index.js",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "dependencies": {
     "@expo/metro-runtime": "~58.0.15",
     "@expo/vector-icons": "^15.0.2",

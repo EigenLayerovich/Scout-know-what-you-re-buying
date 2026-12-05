@@ -6,12 +6,12 @@ import { Pressable, Text, View } from 'react-native'
 
 import { useTheme } from '@/features/shell/data-access/use-theme'
 import { ShellUiPage } from '@/features/shell/ui/shell-ui-page'
-import { ShellUiThemeSwitcher } from '@/features/shell/ui/shell-ui-theme-switcher'
+import { PROXY_URL } from '@/features/scan/scout-api'
 import packageJson from '../../../package.json'
 
 export function SettingsFeatureEntry() {
   const { tintColor } = useTheme()
-  const appName = Constants.expoConfig?.name ?? 'Expo Kit Wallet'
+  const appName = Constants.expoConfig?.name ?? 'Scout'
   const appVersion = packageJson.version
 
   return (
@@ -29,7 +29,12 @@ export function SettingsFeatureEntry() {
             </Card>
           </Pressable>
         </Link>
-        <ShellUiThemeSwitcher />
+        <Card className="gap-2 p-5">
+          <Card.Title className="text-xl font-bold">Data</Card.Title>
+          <Card.Description className="leading-relaxed">
+            {`Token data by CoinGecko API, fetched through the Scout proxy (${PROXY_URL.replace(/^https?:\/\//, '')}). Swaps are routed by Jupiter and signed in your wallet via Mobile Wallet Adapter.`}
+          </Card.Description>
+        </Card>
       </View>
       <Text className="w-full py-3 text-center text-muted">{`${appName} v${appVersion}`}</Text>
     </ShellUiPage>
