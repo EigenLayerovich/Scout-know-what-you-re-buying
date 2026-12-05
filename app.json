@@ -7,7 +7,9 @@
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "blockedPermissions": ["android.permission.SYSTEM_ALERT_WINDOW"],
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ],
       "package": "com.anonymous.expo_kit_wallet",
       "predictiveBackGestureEnabled": false
     },
@@ -41,7 +43,11 @@
         }
       ],
       "expo-status-bar",
-      "expo-font"
+      "expo-font",
+      "expo-background-task",
+      "expo-image",
+      "expo-web-browser",
+      "expo-build-properties"
     ],
     "scheme": "expo-kit-wallet",
     "slug": "expo-kit-wallet",
