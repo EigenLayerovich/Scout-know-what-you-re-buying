@@ -144,4 +144,4 @@ proxy/                   Cloudflare Worker: CoinGecko aggregator + risk engine +
 
 ## License
 
-MIT
+Apache-2.0 (see [LICENSE](LICENSE), inherited from the Solana Mobile template).
