@@ -169,3 +169,25 @@ test('unknown token returns 404', async () => {
   mockFetch({})
   assert.equal((await handle(new Request(`https://p.test/v1/scan/${BONK}`), env)).status, 404)
 })
+
+test('a pool address resolves to its base token', async () => {
+  const pools = fx('pools')
+  const POOL = '5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9'
+  mockFetch({
+    [`/pools/${POOL}`]: {
+      data: {
+        relationships: {
+          base_token: { data: { id: `solana_${BONK}` } },
+          quote_token: { data: { id: 'solana_So11111111111111111111111111111111111111112' } },
+        },
+      },
+    },
+    [`/tokens/${BONK}/info`]: fx('info'),
+    [`/tokens/${BONK}/pools`]: pools,
+  })
+  const res = await handle(new Request(`https://p.test/v1/scan/${POOL}`), env)
+  assert.equal(res.status, 200)
+  const body = await res.json()
+  assert.equal(body.mint, BONK)
+  assert.equal(body.resolvedFrom, POOL)
+})

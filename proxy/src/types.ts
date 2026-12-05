@@ -90,6 +90,8 @@ export interface ScanReport {
   candles: Candle[]
   topPool: string | null
   attribution: 'Data by CoinGecko API'
+  /** Set when the scanned address was a pool and we followed it to its token */
+  resolvedFrom?: string
 }
 
 /** [unix seconds, open, high, low, close, volumeUsd] */

@@ -6,7 +6,7 @@
  * instead of failing it.
  */
 import { buildReport, mostActivePool, scoreChecks } from './risk.ts'
-import type { WatchQuote } from './types.ts'
+import type { ScanReport, WatchQuote } from './types.ts'
 
 export interface Env {
   COINGECKO_API_KEY: string
@@ -93,7 +93,23 @@ const parseMints = (s: string | null, max: number) =>
 
 const mintFromId = (id: string | undefined) => (id ?? '').replace(/^solana_/, '')
 
-export async function scan(cg: Upstream, mint: string) {
+const QUOTES = new Set([
+  'So11111111111111111111111111111111111111112',
+  'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v',
+  'Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB',
+])
+
+/** A DexScreener / GeckoTerminal / Axiom link carries a pool address: map it to the token being traded. */
+async function poolToMint(cg: Upstream, pool: string): Promise<string | null> {
+  const raw = await cg.get(`/onchain/networks/${NET}/pools/${pool}`, 3600)
+  const base = mintFromId(raw?.data?.relationships?.base_token?.data?.id)
+  const quote = mintFromId(raw?.data?.relationships?.quote_token?.data?.id)
+  if (!base) return null
+  return QUOTES.has(base) && quote && !QUOTES.has(quote) ? quote : base
+}
+
+export async function scan(cg: Upstream, address: string, allowPool = true): Promise<ScanReport | null> {
+  const mint = address
   const T = `/onchain/networks/${NET}/tokens/${mint}`
   const [info, token, pools, holders] = await Promise.all([
     cg.get(`${T}/info`, 300),
@@ -101,6 +117,13 @@ export async function scan(cg: Upstream, mint: string) {
     cg.get(`${T}/pools?page=1`, 30),
     cg.get(`${T}/top_holders`, 120),
   ])
+  if (!info && !token && !(pools?.data ?? []).length && allowPool) {
+    const resolved = await poolToMint(cg, address)
+    if (resolved && resolved !== address) {
+      const report = await scan(cg, resolved, false)
+      return report ? { ...report, resolvedFrom: address } : null
+    }
+  }
   const top = mostActivePool(pools?.data ?? [])
   const poolAddr: string | undefined = top?.attributes?.address
   const [trades, ohlcv] = poolAddr
