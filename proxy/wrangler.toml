@@ -1,0 +1,7 @@
+name = "scout-proxy"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+
+# Secret, never committed:  npx wrangler secret put COINGECKO_API_KEY
+[vars]
+COINGECKO_BASE_URL = "https://pro-api.coingecko.com/api/v3"

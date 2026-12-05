@@ -1,0 +1,14 @@
+{
+  "name": "scout-proxy",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test test/*.test.ts",
+    "smoke": "node test/smoke.ts"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
